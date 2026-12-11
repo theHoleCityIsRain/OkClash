@@ -4,9 +4,17 @@
 
 ## 界面
 
-![电视首页](docs/tv-home.png)
+电视 / 平板首页：
 
-![平板 / 大屏](docs/tablet-home.png)
+![首页](docs/home.jpg)
+
+订阅配置（标题栏同步、新建，每条右侧编辑）：
+
+![订阅配置](docs/profiles.jpg)
+
+新建配置（横屏两列，竖屏单列）：
+
+![新建配置](docs/new-profile.jpg)
 
 ## 相比原版的改动
 
