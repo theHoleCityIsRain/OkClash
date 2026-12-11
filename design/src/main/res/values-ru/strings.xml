@@ -330,7 +330,7 @@
     <string name="override_destination">Override Destination</string>
     <string name="import_from_qr_no_permission">Доступ к камере ограничен. Разрешите его в настройках.</string>
     <string name="import_from_qr_exception">Произошла не обрабатываемая системная ошибка.</string>
-    <string name="tv_title">Clash For TV</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">Запущено</string>
     <string name="tv_status_stopped">Остановлено</string>
     <string name="tv_hint">Выбор стрелками · OK — подтвердить</string>
@@ -342,4 +342,19 @@
     <string name="clipboard_summary">Вставить ссылку подписки</string>
     <string name="clipboard_empty">Буфер обмена пуст</string>
     <string name="clipboard_need_https">Сначала скопируйте ссылку https</string>
+    <string name="tv_logs">Журнал</string>
+    <string name="tv_help">Справка</string>
+    <string name="tv_about">О программе</string>
+    <string name="about_title">О программе</string>
+    <string name="about_desc">На основе Clash Meta for Android (GPL-3.0). Только прокси, без подписок и узлов.</string>
+    <string name="about_version">Версия</string>
+    <string name="np_title">Новый профиль</string>
+    <string name="np_clipboard">Из буфера</string>
+    <string name="np_clipboard_desc">Создать из ссылки https в буфере</string>
+    <string name="np_url">Из URL</string>
+    <string name="np_url_desc">Ввести ссылку вручную</string>
+    <string name="np_file">Из файла</string>
+    <string name="np_file_desc">Импорт локального файла</string>
+    <string name="np_qr">Из QR-кода</string>
+    <string name="np_qr_desc">Сканировать камерой</string>
 </resources>

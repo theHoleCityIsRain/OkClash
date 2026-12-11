@@ -40,6 +40,8 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.androidx.tv.material)
     implementation(libs.androidx.activity.compose)
+    implementation ("com.blankj:utilcodex:1.31.1")
+
 }
 
 tasks.getByName("clean", type = Delete::class) {

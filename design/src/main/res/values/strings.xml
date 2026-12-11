@@ -373,7 +373,7 @@
     <string name="shortcut_start_long">Start Clash service</string>
     <string name="shortcut_stop_short">Stop Clash</string>
     <string name="shortcut_stop_long">Stop Clash service</string>
-    <string name="tv_title">Clash For TV</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">Running</string>
     <string name="tv_status_stopped">Stopped</string>
     <string name="tv_hint">Use D-pad to select · OK to confirm</string>
@@ -385,4 +385,19 @@
     <string name="clipboard_summary">Paste subscription link</string>
     <string name="clipboard_empty">Clipboard is empty</string>
     <string name="clipboard_need_https">Copy an https subscription link first</string>
+    <string name="tv_logs">Logs</string>
+    <string name="tv_help">Help</string>
+    <string name="tv_about">About</string>
+    <string name="about_title">About</string>
+    <string name="about_desc">Based on Clash Meta for Android (GPL-3.0). Proxy only; no subscriptions or nodes included.</string>
+    <string name="about_version">Version</string>
+    <string name="np_title">New Profile</string>
+    <string name="np_clipboard">From clipboard</string>
+    <string name="np_clipboard_desc">Create from an https link in clipboard</string>
+    <string name="np_url">From URL</string>
+    <string name="np_url_desc">Enter a link manually</string>
+    <string name="np_file">From file</string>
+    <string name="np_file_desc">Import a local file</string>
+    <string name="np_qr">From QR code</string>
+    <string name="np_qr_desc">Scan with camera</string>
 </resources>

@@ -266,7 +266,7 @@
     <string name="override_destination">Override Destination</string>
     <string name="import_from_qr_no_permission">카메라 접근이 제한되었습니다. 설정에서 허용해 주세요.</string>
     <string name="import_from_qr_exception">처리되지 않은 시스템 예외가 발생했습니다.</string>
-    <string name="tv_title">Clash For TV</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">실행 중</string>
     <string name="tv_status_stopped">중지됨</string>
     <string name="tv_hint">방향키로 선택 · OK 로 확인</string>
@@ -278,4 +278,19 @@
     <string name="clipboard_summary">구독 링크 붙여넣기</string>
     <string name="clipboard_empty">클립보드가 비어 있습니다</string>
     <string name="clipboard_need_https">먼저 https 구독 링크를 복사하세요</string>
+    <string name="tv_logs">로그</string>
+    <string name="tv_help">도움말</string>
+    <string name="tv_about">정보</string>
+    <string name="about_title">정보</string>
+    <string name="about_desc">Clash Meta for Android(GPL-3.0) 기반. 프록시만 제공하며 구독이나 노드는 포함하지 않습니다.</string>
+    <string name="about_version">버전</string>
+    <string name="np_title">새 프로필</string>
+    <string name="np_clipboard">클립보드에서</string>
+    <string name="np_clipboard_desc">클립보드의 https 링크로 생성</string>
+    <string name="np_url">URL 에서</string>
+    <string name="np_url_desc">링크 직접 입력</string>
+    <string name="np_file">파일에서</string>
+    <string name="np_file_desc">로컬 파일 가져오기</string>
+    <string name="np_qr">QR 코드에서</string>
+    <string name="np_qr_desc">카메라로 스캔</string>
 </resources>

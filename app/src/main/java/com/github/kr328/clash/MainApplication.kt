@@ -18,6 +18,7 @@ class MainApplication : Application() {
         super.attachBaseContext(base)
 
         Global.init(this)
+        com.blankj.utilcode.util.Utils.init(this)
     }
 
     override fun onCreate() {

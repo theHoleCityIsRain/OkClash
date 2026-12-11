@@ -163,7 +163,7 @@ class MainActivity : BaseActivity<MainDesign>() {
             }
         }
         setupShortcuts()
-        if (isTv()) {
+        if (isTv() || isTablet()) {
             startActivity(Intent(this, TvMainActivity::class.java))
             finish()
         }
@@ -171,10 +171,17 @@ class MainActivity : BaseActivity<MainDesign>() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (isTv()) {
+        if (isTv() || isTablet()) {
             startActivity(Intent(this, TvMainActivity::class.java))
             finish()
         }
+    }
+
+    /** 平板：屏幕尺寸 >= LARGE */
+    private fun isTablet(): Boolean {
+        val size = resources.configuration.screenLayout and
+                android.content.res.Configuration.SCREENLAYOUT_SIZE_MASK
+        return size >= android.content.res.Configuration.SCREENLAYOUT_SIZE_LARGE
     }
 
     private fun setupShortcuts() {

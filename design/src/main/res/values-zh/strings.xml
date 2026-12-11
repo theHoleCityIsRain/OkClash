@@ -282,7 +282,7 @@
     <string name="shortcut_start_long">启动 Clash 服务</string>
     <string name="shortcut_stop_short">停止 Clash</string>
     <string name="shortcut_stop_long">停止 Clash 服务</string>
-    <string name="tv_title">Clash 电视版</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">运行中</string>
     <string name="tv_status_stopped">已停止</string>
     <string name="tv_hint">方向键选择 · OK 键确认</string>
@@ -294,4 +294,19 @@
     <string name="clipboard_summary">粘贴订阅链接</string>
     <string name="clipboard_empty">剪切板是空的</string>
     <string name="clipboard_need_https">请先复制 https 订阅链接</string>
+    <string name="tv_logs">日志</string>
+    <string name="tv_help">帮助</string>
+    <string name="tv_about">关于</string>
+    <string name="about_title">关于</string>
+    <string name="about_desc">基于 Clash Meta for Android（GPL-3.0）。仅提供代理能力，不含任何订阅或节点。</string>
+    <string name="about_version">版本</string>
+    <string name="np_title">新建配置</string>
+    <string name="np_clipboard">从剪切板</string>
+    <string name="np_clipboard_desc">用剪切板里的 https 链接创建</string>
+    <string name="np_url">从链接</string>
+    <string name="np_url_desc">手动输入链接</string>
+    <string name="np_file">从文件</string>
+    <string name="np_file_desc">导入本地文件</string>
+    <string name="np_qr">从二维码</string>
+    <string name="np_qr_desc">用摄像头扫描</string>
 </resources>

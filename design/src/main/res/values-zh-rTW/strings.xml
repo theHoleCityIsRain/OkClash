@@ -263,7 +263,7 @@
     <string name="override_destination">Override Destination</string>
     <string name="import_from_qr_no_permission">相機權限受限，請前往設定開啟。</string>
     <string name="import_from_qr_exception">發生系統未知異常，操作失敗。</string>
-    <string name="tv_title">Clash 電視版</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">執行中</string>
     <string name="tv_status_stopped">已停止</string>
     <string name="tv_hint">方向鍵選擇 · OK 鍵確認</string>
@@ -275,4 +275,19 @@
     <string name="clipboard_summary">貼上訂閱連結</string>
     <string name="clipboard_empty">剪貼簿是空的</string>
     <string name="clipboard_need_https">請先複製 https 訂閱連結</string>
+    <string name="tv_logs">日誌</string>
+    <string name="tv_help">說明</string>
+    <string name="tv_about">關於</string>
+    <string name="about_title">關於</string>
+    <string name="about_desc">基於 Clash Meta for Android（GPL-3.0）。僅提供代理能力，不含任何訂閱或節點。</string>
+    <string name="about_version">版本</string>
+    <string name="np_title">新增設定</string>
+    <string name="np_clipboard">從剪貼簿</string>
+    <string name="np_clipboard_desc">用剪貼簿裡的 https 連結建立</string>
+    <string name="np_url">從連結</string>
+    <string name="np_url_desc">手動輸入連結</string>
+    <string name="np_file">從檔案</string>
+    <string name="np_file_desc">匯入本機檔案</string>
+    <string name="np_qr">從 QR Code</string>
+    <string name="np_qr_desc">用相機掃描</string>
 </resources>

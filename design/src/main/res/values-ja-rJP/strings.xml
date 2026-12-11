@@ -266,7 +266,7 @@
     <string name="override_destination">Override Destination</string>
     <string name="import_from_qr_no_permission">カメラのアクセスが制限されています。設定から有効にしてください。</string>
     <string name="import_from_qr_exception">システムで予期しない例外が発生しました。</string>
-    <string name="tv_title">Clash For TV</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">実行中</string>
     <string name="tv_status_stopped">停止中</string>
     <string name="tv_hint">方向キーで選択 · OK で決定</string>
@@ -278,4 +278,19 @@
     <string name="clipboard_summary">購読リンクを貼り付け</string>
     <string name="clipboard_empty">クリップボードは空です</string>
     <string name="clipboard_need_https">先に https の購読リンクをコピーしてください</string>
+    <string name="tv_logs">ログ</string>
+    <string name="tv_help">ヘルプ</string>
+    <string name="tv_about">情報</string>
+    <string name="about_title">情報</string>
+    <string name="about_desc">Clash Meta for Android（GPL-3.0）ベース。プロキシのみで、購読やノードは含みません。</string>
+    <string name="about_version">バージョン</string>
+    <string name="np_title">新規プロファイル</string>
+    <string name="np_clipboard">クリップボードから</string>
+    <string name="np_clipboard_desc">クリップボードの https リンクで作成</string>
+    <string name="np_url">URL から</string>
+    <string name="np_url_desc">リンクを手入力</string>
+    <string name="np_file">ファイルから</string>
+    <string name="np_file_desc">ローカルファイルを読み込む</string>
+    <string name="np_qr">QR コードから</string>
+    <string name="np_qr_desc">カメラでスキャン</string>
 </resources>

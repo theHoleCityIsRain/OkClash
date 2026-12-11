@@ -253,7 +253,7 @@
     <string name="import_from_qr">Nhập từ Mã QR</string>
     <string name="import_from_qr_no_permission">Quyền truy cập camera bị hạn chế. Vui lòng bật trong Cài đặt.</string>
     <string name="import_from_qr_exception">Đã xảy ra ngoại lệ hệ thống không xử lý được.</string>
-    <string name="tv_title">Clash For TV</string>
+    <string name="tv_title">OkClash Meta</string>
     <string name="tv_status_running">Đang chạy</string>
     <string name="tv_status_stopped">Đã dừng</string>
     <string name="tv_hint">Dùng phím mũi tên · OK để chọn</string>
@@ -265,4 +265,19 @@
     <string name="clipboard_summary">Dán liên kết đăng ký</string>
     <string name="clipboard_empty">Clipboard trống</string>
     <string name="clipboard_need_https">Hãy sao chép liên kết https trước</string>
+    <string name="tv_logs">Nhật ký</string>
+    <string name="tv_help">Trợ giúp</string>
+    <string name="tv_about">Giới thiệu</string>
+    <string name="about_title">Giới thiệu</string>
+    <string name="about_desc">Dựa trên Clash Meta for Android (GPL-3.0). Chỉ proxy, không kèm đăng ký hay node.</string>
+    <string name="about_version">Phiên bản</string>
+    <string name="np_title">Cấu hình mới</string>
+    <string name="np_clipboard">Từ clipboard</string>
+    <string name="np_clipboard_desc">Tạo từ liên kết https trong clipboard</string>
+    <string name="np_url">Từ URL</string>
+    <string name="np_url_desc">Nhập liên kết thủ công</string>
+    <string name="np_file">Từ tệp</string>
+    <string name="np_file_desc">Nhập tệp cục bộ</string>
+    <string name="np_qr">Từ mã QR</string>
+    <string name="np_qr_desc">Quét bằng camera</string>
 </resources>
