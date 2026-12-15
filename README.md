@@ -38,14 +38,17 @@
 
 ## 下载
 
-APK 请到 [Releases](https://gitee.com/zhenguansoft/OkClash/releases) 页面获取。
+APK 请到 Releases 页面获取：[Gitee](https://gitee.com/zhenguansoft/OkClash/releases) / [GitHub](https://github.com/theHoleCityIsRain/OkClash/releases)。
 
 ## 编译
 
 需要：JDK 17、Android SDK（platform 35、NDK 29.0.14206865、CMake 3.22.1）、Go 1.22+。
 
 ```bash
+# Gitee
 git clone --recursive https://gitee.com/zhenguansoft/OkClash.git
+# 或 GitHub
+git clone --recursive https://github.com/theHoleCityIsRain/OkClash.git
 cd OkClash
 export PATH=/path/to/go/bin:$PATH
 echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
