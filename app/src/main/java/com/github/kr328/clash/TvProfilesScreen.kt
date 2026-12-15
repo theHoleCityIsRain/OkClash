@@ -35,7 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -46,6 +48,9 @@ import com.github.kr328.clash.util.withProfile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * 大屏「订阅配置」：标题栏带同步 / 新建，每条配置一行，右侧编辑按钮。
@@ -88,7 +93,7 @@ fun TvProfilesScreen(onBack: () -> Unit, onNew: () -> Unit) {
             // 标题 + 同步 + 新建
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "订阅配置",
+                    text = stringResource(com.github.kr328.clash.design.R.string.tv_profiles),
                     color = Color.White,
                     fontSize =if(!DeviceUtils.isTablet())28.sp else  34.sp,
                     fontWeight = FontWeight.Bold
@@ -113,7 +118,7 @@ fun TvProfilesScreen(onBack: () -> Unit, onNew: () -> Unit) {
             Spacer(Modifier.height(28.dp))
             if (profiles.isEmpty()) {
                 Text(
-                    text = "还没有配置，点「+」新建",
+                    text = stringResource(com.github.kr328.clash.design.R.string.tv_no_profiles),
                     color = Color(0xFF8E8E98),
                     fontSize =if(!DeviceUtils.isTablet())17.sp else  20.sp
                 )
@@ -141,22 +146,42 @@ fun TvProfilesScreen(onBack: () -> Unit, onNew: () -> Unit) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(78.dp)
+                                        .height(108.dp)
                                         .padding(horizontal = 24.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = profile.name,
-                                        color = Color.White,
-                                        fontSize =if(DeviceUtils.isTablet()) 24.sp else 20.sp,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Text(
-                                        text = if (isActive.value) "使用中" else "",
-                                        color = Color(0xFF4CD964),
-                                        fontSize =if(DeviceUtils.isTablet()) 18.sp else 14.sp,
-
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = profile.name,
+                                            color = Color.White,
+                                            fontSize = if(DeviceUtils.isTablet()) 24.sp else 20.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            text = profile.source.ifBlank { stringResource(com.github.kr328.clash.design.R.string.tv_no_address) },
+                                            color = Color(0xFFB8B8C2),
+                                            fontSize = if(DeviceUtils.isTablet()) 15.sp else 13.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(
+                                            text = stringResource(profileTypeRes(profile.type)) + " · " +
+                                                    stringResource(com.github.kr328.clash.design.R.string.tv_updated_prefix) + formatProfileTime(profile.updatedAt, stringResource(com.github.kr328.clash.design.R.string.tv_not_updated)) +
+                                                    trafficLabel(profile),
+                                            color = Color(0xFF7E7E8A),
+                                            fontSize = if(DeviceUtils.isTablet()) 13.sp else 11.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    Text(
+                                        text = if (isActive.value) stringResource(com.github.kr328.clash.design.R.string.tv_in_use) else "",
+                                        color = Color(0xFF4CD964),
+                                        fontSize =if(DeviceUtils.isTablet()) 16.sp else 13.sp,
+                                    )
                                 }
                             }
                             Spacer(Modifier.width(16.dp))
@@ -172,4 +197,19 @@ fun TvProfilesScreen(onBack: () -> Unit, onNew: () -> Unit) {
             }
         }
     }
+}
+
+private fun profileTypeRes(type: Profile.Type): Int = when (type) {
+    Profile.Type.Url -> com.github.kr328.clash.design.R.string.tv_type_url
+    Profile.Type.File -> com.github.kr328.clash.design.R.string.tv_type_file
+    Profile.Type.External -> com.github.kr328.clash.design.R.string.tv_type_external
+}
+
+private fun formatProfileTime(ts: Long, notUpdated: String): String =
+    if (ts <= 0L) notUpdated else SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(Date(ts))
+
+private fun trafficLabel(profile: Profile): String {
+    if (profile.total <= 0L) return ""
+    fun mb(v: Long) = String.format(Locale.getDefault(), "%.1f", v / 1048576.0)
+    return " · ${mb(profile.upload + profile.download)}/${mb(profile.total)} MB"
 }

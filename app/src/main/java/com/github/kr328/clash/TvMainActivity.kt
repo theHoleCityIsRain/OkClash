@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -92,7 +94,10 @@ import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.util.startClashService
 import kotlinx.coroutines.launch
 import com.github.kr328.clash.util.stopClashService
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
@@ -102,6 +107,7 @@ class TvMainActivity : ComponentActivity() {
 
     private var showAbout by mutableStateOf(false)
     private var showProfiles by mutableStateOf(false)
+    private var showProxy by mutableStateOf(false)
     private var showNew by mutableStateOf(false)
 
     private val qrLauncher = registerForActivityResult(
@@ -109,7 +115,7 @@ class TvMainActivity : ComponentActivity() {
     ) { result ->
         if (result is io.github.g00fy2.quickie.QRResult.QRSuccess) {
             val url = result.content.rawValue
-            if (url.isNullOrBlank()) toast("二维码没有内容") else createProfile(Profile.Type.Url, url)
+            if (url.isNullOrBlank()) toast(getString(com.github.kr328.clash.design.R.string.tv_qr_empty)) else createProfile(Profile.Type.Url, url)
         }
     }
 
@@ -153,7 +159,7 @@ class TvMainActivity : ComponentActivity() {
                         onClipboard = {
                             val text = readClipboard()
                             if (text.isNullOrBlank() || !text.trim().startsWith("https://", true)) {
-                                toast("请先复制 https 链接到剪切板")
+                                toast(getString(com.github.kr328.clash.design.R.string.tv_clipboard_empty))
                             } else {
                                 createProfile(Profile.Type.Url, text.trim())
                             }
@@ -173,10 +179,16 @@ class TvMainActivity : ComponentActivity() {
                     )
                     return@MaterialTheme
                 }
+                if (showProxy) {
+                    android.util.Log.i("OkClashTV", "render Proxy")
+                    TvProxyScreen(onBack = { showProxy = false })
+                    return@MaterialTheme
+                }
                 TvHome(
                     onToggle = { maybeStart() },
                     onStop = { stopClashService() },
                     onProfiles = { showProfiles = true },
+                    onProxy = { showProxy = true },
                     onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
                     onLogs = { startActivity(Intent(this, LogsActivity::class.java)) },
                     onHelp = { startActivity(Intent(this, HelpActivity::class.java)) },
@@ -315,7 +327,7 @@ fun ControlBtn(modifier:Modifier = Modifier.padding(end = 20.dp), fontSize:Int=1
                     Row(Modifier.height(if(!DeviceUtils.isTablet())40.dp else 50.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = text.toString(),
-                            modifier = Modifier,
+                            modifier = Modifier.padding(horizontal = 5.dp),
                             style = MaterialTheme.typography.bodyMedium .copy(
                                 fontSize = fontSize.sp,
                                 letterSpacing = 1.sp,
@@ -433,6 +445,7 @@ private fun TvHome(
     onToggle: () -> Unit,
     onStop: () -> Unit,
     onProfiles: () -> Unit,
+    onProxy: () -> Unit,
     onSettings: () -> Unit,
     onLogs: () -> Unit,
     onHelp: () -> Unit,
@@ -470,31 +483,37 @@ private fun TvHome(
                 Text(
                     text = stringResource(R.string.tv_title),
                     color = Color.White,
-                    fontSize = if (ScreenUtils.isLandscape()) 44.sp else 30.sp,
+                    fontSize = if (ScreenUtils.isLandscape()) 44.sp else 35.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Spacer(Modifier.width(30.dp))
-                InfoButton(onClick = onAbout)
+                Spacer(Modifier.weight(1.0f))
+                ControlBtn(icon = Icons.Default.Info, doit = onAbout)
+                ControlBtn(icon = com.github.kr328.clash.R.drawable.baseline_question_mark_24, doit = onHelp)
             }
             Spacer(Modifier.height(12.dp))
-            Text(
-                text = "● " + stringResource(
+            Box(Modifier.fillMaxWidth()){
+                tvIconBtnText(text =  "● " + stringResource(
                     if (running) R.string.tv_status_running else R.string.tv_status_stopped
-                ),
-                color = (if (running) Color(0xFF4CD964) else Color(0xFF8E8E98)).copy(alpha = 0.9f),
-                fontSize =if(!DeviceUtils.isTablet())19.sp else  22.sp,
-                fontWeight = FontWeight.SemiBold
-            )
+                ), icon = if(running) com.github.kr328.clash.R.drawable.baseline_run_circle_24 else com.github.kr328.clash.R.drawable.baseline_running_with_errors_24, tint = if(running)purple.copy(alpha = 0.7f) else Color.White.copy(0.5f)) { }
+            }
             Spacer(Modifier.height(44.dp))
+            val context = LocalContext.current
+            val nodeAction: () -> Unit = {
+                if (!running) {
+                    android.widget.Toast.makeText(context, context.getString(com.github.kr328.clash.design.R.string.tv_start_proxy_first), android.widget.Toast.LENGTH_SHORT).show()
+                } else {
+                    onProxy()
+                }
+            }
             val actions = buildList {
                 if (hasProfile) {
                     add(stringResource(R.string.tv_start) to onToggle)
                     add(stringResource(R.string.tv_stop) to onStop)
                 }
                 add(stringResource(R.string.tv_profiles) to onProfiles)
+                add(stringResource(com.github.kr328.clash.design.R.string.tv_nodes) to nodeAction)
                 add(stringResource(R.string.tv_settings) to onSettings)
                 add(stringResource(R.string.tv_logs) to onLogs)
-                add(stringResource(R.string.tv_help) to onHelp)
             }
             if (ScreenUtils.isLandscape()) {
                 actions.chunked(2).forEachIndexed { index, row ->
@@ -504,7 +523,7 @@ private fun TvHome(
                             TvButton(
                                 label,
                                 Modifier.weight(1f),
-                                onToggle == action && running||onStop==action&&!running,
+                                onToggle == action && running||onStop==action&&!running||(action == nodeAction && !running),
                                 action
                             )
                         }
@@ -517,7 +536,7 @@ private fun TvHome(
                         TvButton(
                             label,
                             Modifier.fillMaxWidth(),
-                            onToggle == action && running||onStop==action&&!running,
+                            onToggle == action && running||onStop==action&&!running||(action == nodeAction && !running),
                             action
                         )
                     }
@@ -578,10 +597,6 @@ private fun TvButton(
 }
 
 /** 标题旁圆形 info 按钮 */
-@Composable
-private fun InfoButton(onClick: () -> Unit) {
-    ControlBtn(icon = Icons.Default.Info, doit = onClick)
-}
 
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
@@ -633,4 +648,82 @@ private fun isServiceRunning(context: Context): Boolean {
         it.service.packageName == context.packageName &&
             (it.service.className.endsWith("ClashService") || it.service.className.endsWith("TunService"))
     }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+fun tvIconBtnText(
+    modifier: Modifier=Modifier,
+    icon: Any,
+    text:String,
+    tint:Color,
+    smallText: Boolean=false,
+    autoHiddenText: Boolean=false,
+    onClick: () -> Unit,
+){
+    val interactionSource = remember { MutableInteractionSource() }
+    val fcd=interactionSource.collectIsFocusedAsState()
+    val focusRequester=remember { FocusRequester() }
+    BorderedFocusableItem(  interactionSource=interactionSource,color = ClickableSurfaceDefaults.colors(
+        containerColor = Color.Transparent,
+        focusedContainerColor = Color.White,
+        contentColor =  Color.Transparent,
+        focusedContentColor = Color.Transparent
+    ), withBord = false,onClick = {
+        if(!autoHiddenText||fcd.value){
+            onClick.invoke()
+        }else{
+            runCatching { focusRequester.requestFocus() }
+            AppScope.launch {
+                delay(300)
+                onClick.invoke()
+            }
+        }
+    }, modifier = modifier.then(if (null == text) Modifier.size(if(!DeviceUtils.isTablet())40.dp else 50.dp) else Modifier.height(if(!DeviceUtils.isTablet())40.dp else 50.dp)).focusRequester(focusRequester)
+        ,  shape = ClickableSurfaceDefaults.shape(
+            shape = CircleShape,
+            focusedShape = CircleShape
+        )
+    ){
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxHeight()){
+            if(!autoHiddenText||fcd.value)
+                Text(
+                    text = text,
+                    modifier = Modifier.basicMarquee(10)
+                        .padding(
+                            horizontal = 5.dp,
+                        ),
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodyLarge .copy(
+                        fontSize =((if(!DeviceUtils.isTablet()) 22 else 26)-if(smallText)10 else 0).sp,
+                        letterSpacing = 3.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        textAlign = TextAlign.Center,
+                        color =if(fcd.value) Color.Black else tint
+                    ),
+                )
+            if(icon is Int){
+                Icon(
+                    modifier = Modifier.padding(horizontal = 15.dp)
+                        .size(if(!DeviceUtils.isTablet()) 22.dp else 26.dp),
+                    painter = painterResource(id =icon),
+                    contentDescription = "close",
+                    tint =  if(fcd.value) Color.Black else tint
+                )
+            }
+            if(icon is ImageVector){
+                Icon(
+                    modifier = Modifier.padding(horizontal = 15.dp)
+                        .size(if(!DeviceUtils.isTablet()) 22.dp else 26.dp),
+                    imageVector = icon,
+                    contentDescription = "close",
+                    tint =  if(fcd.value) Color.Black else tint
+                )
+            }
+        }
+
+    }
+}
+object AppScope : CoroutineScope {
+    override val coroutineContext = Dispatchers.Main.immediate + SupervisorJob()
 }
